@@ -5,73 +5,112 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Jost:wght@400;500&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:#FFFFFF;color:#5F6F86;font-family:'Jost','Kosugi Maru','Hiragino Maru Gothic ProN',sans-serif;line-height:1.9}
-a{color:inherit;text-decoration:none}.w{max-width:920px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #E3E8EF}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:#fff;color:#5F6F86;font-family:'Jost','Kosugi Maru','Hiragino Maru Gothic ProN',sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}img{display:block}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #9DB2D1;outline-offset:3px;border-radius:6px}
+.w{max-width:1048px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:#fff}
 header .w{height:60px;display:flex;align-items:center;justify-content:space-between}
-header nav{display:flex;gap:26px;font-size:12.5px;color:#6F7F96}
-/* アプリごとの区画 */
-.apps{display:flex;flex-direction:column;gap:56px;padding-bottom:80px}
-.card{border-radius:28px;padding:56px;min-width:0}
-.head{display:flex;align-items:center;gap:22px}.head>img{width:92px;height:92px;border-radius:21px;flex:none}
-.meta{font-size:12px;line-height:1.6}.head h2{font-size:28px;font-weight:500;line-height:1.4;margin:0}.tag{font-size:14px}
-.travels{background:#FAF4EC;color:#5A4738;font-family:'Futura','Jost','Kosugi Maru','Hiragino Maru Gothic ProN',sans-serif}
-.travels .meta{color:#7C6858}.travels h2{color:#7A3E55;letter-spacing:.14em}
-.strip{display:flex;gap:14px;overflow-x:auto;margin:40px 0;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.strip img{height:420px;border-radius:18px;border:1px solid #E6D9CD;scroll-snap-align:start;flex:none}
-.trip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #E6D9CD;border-bottom:1px solid #E6D9CD}.trip div{padding:18px 20px}.trip div+div{border-left:1px dashed #D9C6B8}.trip dt{color:#7A3E55;font-weight:600;font-size:14px;margin-bottom:4px}.trip dd{font-size:13px;line-height:1.8}
-.act{display:flex;align-items:center;gap:26px;margin-top:36px;flex-wrap:wrap}.act img{height:44px;display:block}.more{font-size:13px;color:#7A3E55;border-bottom:1px solid #7A3E55}
-.soon{background:#F4F4F4;color:#888;padding:32px 56px}.soon .head>img{width:72px;height:72px;border-radius:17px;filter:grayscale(1);opacity:.45}.soon h2{font-size:20px}
-.waits{display:flex;flex-direction:column;gap:16px}
-footer{border-top:1px solid #E3E8EF;padding:36px 0;text-align:center;font-size:12px;color:#8290A5}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:14px}
-@media(max-width:640px){
-header nav{gap:14px;font-size:11px}.brand span{display:none}
-.w{padding-left:16px;padding-right:16px}.apps{gap:32px;padding-bottom:48px}.card{padding:28px 20px;border-radius:22px}.soon{padding:20px}
-.head{gap:14px}.head>img{width:68px;height:68px;border-radius:16px}.head h2{font-size:19px}.tag{font-size:12.5px}
-.trip{grid-template-columns:1fr}.trip div{padding:14px 2px}.trip div+div{border-left:0;border-top:1px dashed #D9C6B8}.strip{margin:28px 0}.strip img{height:340px}}
-.brand{font-family:'Jost',sans-serif;font-size:20px;font-weight:500;letter-spacing:.04em}
-.feat{border-top:1px solid #E6D9CD}.grp{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid #E6D9CD}.grp h4{font-size:15px;font-weight:600;color:#7A3E55}.grp dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}.grp dt{font-size:14px;font-weight:600}.grp dd{font-size:12.5px;line-height:1.8;color:#7C6858}
-@media(max-width:640px){.grp{grid-template-columns:1fr;gap:10px}.grp dl{grid-template-columns:1fr;gap:12px}}
-.sns{text-align:center;padding-bottom:72px}.sns p{font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.42em;color:#9AA7BA;margin-bottom:16px}.sns div{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.sns span{font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.06em;border:1px solid #C5CEDA;border-radius:99px;padding:8px 30px;color:#6F7F96}
+.brand{font-size:21px;font-weight:500;letter-spacing:.04em}header nav{display:flex;gap:28px;font-size:12.5px;color:#6F7F96}
 /* 見出し */
-.hero{display:block;text-align:center;padding-top:64px;padding-bottom:52px}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.42em;color:#9AA7BA;margin-bottom:20px}.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:#D5DCE6}
-h1{font-size:20px;font-weight:400;letter-spacing:.14em;line-height:2;color:#5F6F86}h1 span{display:inline-block}h1 em{font-style:normal;color:#9DB2D1;font-weight:500}
-.count{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px;font-size:11px;letter-spacing:.14em;color:#9AA7BA}.count b{font-weight:500;font-size:13px;color:#6F7F96}.count i{width:3px;height:3px;border-radius:50%;background:#C5CEDA;margin:0 12px}
-@media(max-width:640px){.hero{padding-top:44px;padding-bottom:36px}h1{font-size:17px}h1 span{display:block}}
-/* アイコン並び */
-.row{display:flex;justify-content:center;gap:28px;padding-bottom:48px}.ic{text-align:center}.ic img{display:block;width:72px;height:72px;border-radius:17px;box-shadow:0 6px 16px #5F6F8630}.ic em{display:block;font-style:normal;font-size:11px;color:#6F7F96;margin-top:8px}.ic.wait img{filter:grayscale(1);opacity:.45;box-shadow:none}.ic.wait em{color:#9AA7BA}
-@media(max-width:640px){.row{gap:14px;padding-bottom:32px}.ic img{width:56px;height:56px;border-radius:13px}.ic em{font-size:10px}}
-.note{font-size:11.5px;color:#7C6858;margin-top:14px}
-.tag span{display:inline-block}
+.hero{text-align:center;padding-top:56px}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;letter-spacing:.42em;text-indent:.42em;color:#8493A8;margin-bottom:14px}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:#D5DCE6}
+h1{font-size:21px;font-weight:400;letter-spacing:.14em;line-height:1.9}h1 span{display:inline-block}h1 em{font-style:normal;color:#8FA8CC;font-weight:500}
+.row{display:flex;justify-content:center;gap:34px;padding-top:44px;padding-bottom:64px}
+.ic{width:84px;text-align:center;font-size:10.5px;line-height:1.5;color:#7E8CA1}
+.ic img{width:72px;height:72px;border-radius:17px;margin:0 auto 10px;transition:transform .25s}
+.ic.on{color:#5F6F86}.ic.on img{box-shadow:0 8px 20px #5F6F8633}.ic.wait img{filter:grayscale(1);opacity:.45}
+.ic:hover img{transform:translateY(-3px)}.ic small{display:block;font-size:10px;color:#8493A8}
+/* YOUR TRAVELS */
+.travels{background:var(--c,#F7ECD9);transition:background 1.1s ease;color:#5A4738;border-radius:36px;overflow:hidden;font-family:'Futura','Jost','Kosugi Maru','Hiragino Maru Gothic ProN',sans-serif;padding-top:60px;padding-bottom:20px}
+.travels{position:relative}.travels::before{content:"";position:absolute;inset:0 0 auto;height:640px;background:url("demo/map.png") 50% 0/1250px no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);pointer-events:none}.travels>*{position:relative}
+.travels :focus-visible{outline-color:#7A3E55}
+.stage{display:grid;grid-template-columns:1fr 250px;gap:0 88px;align-items:center;padding:0 88px 0 72px}
+.head{display:flex;align-items:center;gap:22px}.head img{width:84px;height:84px;border-radius:20px}
+.meta{font-size:11.5px;line-height:1.6;color:#7C6858}.travels h2{font-size:29px;font-weight:500;letter-spacing:.14em;line-height:1.4;color:#7A3E55}.tag{font-size:14px}.tag span,dd span{display:inline-block}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:34px -20px 14px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:#6F5C4D;padding:12px 0 6px;white-space:nowrap}.tabs i{position:relative;z-index:1;width:11px;height:11px;border-radius:50%;background:#FAF4EC;border:2px solid #B47587}
+.tabs button[aria-selected=true]{color:#7A3E55}.tabs button[aria-selected=true] i{background:#7A3E55;border-color:#7A3E55}.line{position:absolute;left:10%;right:10%;top:17px;border-top:2px dashed #C99AA6}.plane{position:absolute;z-index:2;top:-14px;left:0;width:26px;height:26px;margin-left:-13px;color:#7A3E55}
+.panels{display:grid}.panels>div{grid-area:1/1;transition:opacity .3s}.panels>div[inert]{opacity:0;visibility:hidden}
+dl div{padding:13px 0}dl div+div{border-top:1px solid #5a47381a}dt{font-size:14.5px;font-weight:600}dd{font-size:12.5px;color:#7C6858}
+.act{display:flex;align-items:center;gap:26px;margin-top:22px}.act img{height:44px}.more{font-size:13px;color:#7A3E55;border-bottom:1px solid #7A3E55}
+.note{font-size:11px;color:#7C6858;margin-top:14px}
+.ph{position:relative;width:250px;aspect-ratio:520/1125;border:5px solid #2a201b;border-radius:36px;overflow:hidden;background:#F4ECE4;box-shadow:0 24px 48px #5a473830}
+.ph video{display:block;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;left:0;top:0;right:0;z-index:2;background:#F6F2EB}.bar svg{display:block;width:100%;height:auto}
+.play{text-align:center}.hint{font-size:11px;color:#7C6858;margin-top:12px}.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph>img[hidden]{display:none}
+.hots button{position:absolute;z-index:3;top:87.5%;width:20%;height:9%;border-radius:12px;-webkit-tap-highlight-color:transparent}.hots button:active{background:#7A3E5522}
+.strip{display:flex;gap:16px;overflow-x:auto;margin-top:36px;padding:16px 72px 40px;scroll-padding-left:72px;scroll-snap-type:x proximity;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.gal{position:relative}.ar{position:absolute;top:calc(50% - 34px);width:44px;height:44px;border-radius:50%;background:#FFFCF6;color:#7A3E55;font-size:22px;line-height:40px;box-shadow:0 6px 18px #5a473833}.ar.pv{left:20px}.ar.nx{right:20px}.ar[hidden]{display:none}
+.strip img{width:auto;height:330px;border-radius:16px;flex:none;scroll-snap-align:start;box-shadow:0 8px 18px #7A3E551A}
+/* 準備中：公開まではグレー */
+.waits{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;padding:44px 40px 0}
+.soon{display:flex;align-items:center;gap:22px;padding:30px 0;scroll-margin-top:76px}.soon:nth-child(n+3){border-top:1px solid #E8ECF1}
+.soon img{width:76px;height:76px;border-radius:18px;filter:grayscale(1);opacity:.45}
+.soon p{font-size:13px;line-height:1.7;color:#85888E}.soon p.meta{font-size:11px;letter-spacing:.08em}.soon h2{font-size:18px;font-weight:500;letter-spacing:.1em;line-height:1.5;color:#7D8086}.soon p span{display:inline-block}
+.sns{text-align:center;padding-top:64px;padding-bottom:64px}.sns p{font-size:12px;letter-spacing:.42em;text-indent:.42em;color:#8493A8;margin-bottom:14px}.sns div{display:flex;justify-content:center;gap:12px}.sns span{font-size:14px;letter-spacing:.06em;border:1px solid #C5CEDA;border-radius:99px;padding:7px 30px;color:#6F7F96}
+footer{border-top:1px solid #E8ECF1;padding:32px 0;text-align:center;font-size:12px;color:#75849A}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:12px}
+/* 上部：パソコンでは、言葉とアプリの一覧を横に並べる */
+@media(min-width:901px){.top{max-width:1048px;margin:0 auto;padding:44px 24px 52px;display:flex;align-items:center;justify-content:space-between}.top .w{margin:0;padding:0;max-width:none}.hero{text-align:left}.eyebrow{justify-content:flex-start;text-indent:0}.eyebrow::before{display:none}h1{font-size:25px;line-height:1.75}h1 span{display:block}.top .row{gap:26px}}
+@media(max-width:900px){.travels h2{font-size:23px;white-space:nowrap}.head{gap:16px}.head img{width:72px;height:72px}.stage{padding:0 40px;gap:0 44px}.strip{padding-left:40px;padding-right:40px;scroll-padding-left:40px}.waits{gap:0 36px;padding:36px 8px 0}}
+@media(max-width:760px){
+.w{padding:0 16px}header nav{gap:14px;font-size:11px}
+.hero{padding-top:22px}h1{font-size:18px}.row{gap:6px;padding-top:22px;padding-bottom:30px}.ic{width:66px;font-size:9px}.ic img{width:54px;height:54px;border-radius:13px;margin-bottom:8px}.ic span{display:inline-block}.ic small{display:none}
+.travels{border-radius:26px;padding-top:30px;padding-bottom:0}.stage{display:flex;flex-direction:column;align-items:stretch;padding:0 20px}.stage>.info{display:contents}
+.head{gap:14px;order:1}.head img{width:68px;height:68px;border-radius:16px}.travels h2{font-size:20px}.tag{font-size:12.5px}
+.act{order:2;margin-top:22px;justify-content:center}.tabs{order:3;margin:22px -12px 20px}.tabs button{font-size:11.5px}
+.play{order:4}.ph{width:230px;margin:0 auto;border-radius:33px}.panels{order:5;margin-top:16px}.note{order:6;margin-top:8px}
+.strip{padding:12px 20px 34px;scroll-padding-left:20px;gap:12px;margin-top:16px}.strip img{height:290px}.ar{width:38px;height:38px;line-height:34px;font-size:20px;top:calc(50% - 30px)}.ar.pv{left:8px}.ar.nx{right:8px}
+.waits{grid-template-columns:1fr;padding:20px 8px 0}.soon{padding:20px 0;gap:18px}.soon+.soon{border-top:1px solid #E8ECF1}.soon img{width:64px;height:64px;border-radius:15px}.soon h2{font-size:16px}.sns{padding-top:44px;padding-bottom:48px}}
+@media(min-width:901px) and (max-width:1040px){.travels h2{font-size:24px;white-space:nowrap}.stage{padding:0 56px 0 48px;gap:0 56px}}
+@media(max-width:374px){.tag{font-size:10.5px;white-space:nowrap}.head{gap:11px}.head img{width:58px;height:58px}.travels h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header><div class="w"><a class="brand" href="#top">iN</a><nav><a href="#apps">アプリ一覧</a><a href="#travels">YOUR TRAVELS</a><a href="#sns">SNS</a><a href="https://in-app-tools.pages.dev/contact">お問い合わせ</a></nav></div></header>
 <main id="top">
-<div class="w hero"><p class="eyebrow">apps</p><h1><span><em>i</em>N がつくる、</span><span><em>i</em>Phone のアプリ。</span></h1><p class="count">公開中 <b>1</b><i></i>準備中 <b>4</b></p></div>
-<nav class="w row" id="apps" aria-label="アプリ一覧"><a class="ic" href="#travels"><img src="icons/yourtravels.png" alt="YOUR TRAVELS"><em>公開中</em></a><div class="ic wait"><img src="icons/a3.png" alt="YOUR LOGS"><em>準備中</em></div><div class="ic wait"><img src="icons/a4.png" alt="YOUR PAGES"><em>準備中</em></div><div class="ic wait"><img src="icons/a2.png" alt="YOUR STUBS"><em>準備中</em></div><div class="ic wait"><img src="icons/a1.png" alt="よくばりかけいぼ"><em>準備中</em></div></nav>
-<div class="w apps">
-<section class="card travels" id="travels">
+<div class="top"><div class="w hero"><p class="eyebrow">apps</p><h1><span><em>i</em>N がつくる、</span><span><em>i</em>Phone のアプリ。</span></h1></div>
+<nav class="w row" id="apps" aria-label="アプリ一覧"><a class="ic on" href="#travels"><img src="icons/yourtravels.png" alt=""><span>YOUR</span> <span>TRAVELS</span><small>公開中</small></a><a class="ic wait" href="#logs"><img src="icons/a3.png" alt=""><span>YOUR</span> <span>LOGS</span><small>準備中</small></a><a class="ic wait" href="#pages"><img src="icons/a4.png" alt=""><span>YOUR</span> <span>PAGES</span><small>準備中</small></a><a class="ic wait" href="#stubs"><img src="icons/a2.png" alt=""><span>YOUR</span> <span>STUBS</span><small>準備中</small></a><a class="ic wait" href="#kakeibo"><img src="icons/a1.png" alt=""><span>よくばり</span><span>かけいぼ</span><small>準備中</small></a></nav></div>
+<div class="w">
+<section class="travels" id="travels">
+<div class="stage"><div class="info">
 <div class="head"><img src="icons/yourtravels.png" alt=""><div><p class="meta">2026.11 公開 ／ バージョン1.3.1</p><h2>YOUR TRAVELS</h2><p class="tag">旅の前も、旅のあとも、これひとつ</p></div></div>
-<div class="strip"><img src="shots/1.jpg" alt="YOUR TRAVELSの画面1"><img src="shots/2.jpg" alt="YOUR TRAVELSの画面2"><img src="shots/3.jpg" alt="YOUR TRAVELSの画面3"><img src="shots/4.jpg" alt="YOUR TRAVELSの画面4"><img src="shots/5.jpg" alt="YOUR TRAVELSの画面5"><img src="shots/6.jpg" alt="YOUR TRAVELSの画面6"><img src="shots/7.jpg" alt="YOUR TRAVELSの画面7"><img src="shots/8.jpg" alt="YOUR TRAVELSの画面8"><img src="shots/9.jpg" alt="YOUR TRAVELSの画面9"><img src="shots/11.jpg" alt="YOUR TRAVELSの画面10"><img src="shots/13.jpg" alt="YOUR TRAVELSの画面11"></div>
-<div class="feat">
-<div class="grp"><h4>旅の前</h4><dl><div><dt>持ち物リスト</dt><dd>行き先と日付を入れると完成。前日にお知らせ</dd></div><div><dt>行き先の情報</dt><dd>ビザ・電圧・お金・時差・天気</dd></div><div><dt>旅のしおり</dt><dd>友達といっしょに予定を作れる</dd></div></dl></div>
-<div class="grp"><h4>記録</h4><dl><div><dt>日本の地図</dt><dd>市区町村・空港・駅まで</dd></div><div><dt>世界の地図</dt><dd>195か国を、平面と地球儀で</dd></div><div><dt>世界遺産</dt><dd>めぐった数を残せる</dd></div></dl></div>
-<div class="grp"><h4>フライト</h4><dl><div><dt>航路</dt><dd>乗った便の線が、地図に残る</dd></div><div><dt>かんたん入力</dt><dd>航空券の写真から読み取り</dd></div><div><dt>数字</dt><dd>距離・空港・航空会社の数</dd></div></dl></div>
-<div class="grp"><h4>ふりかえり</h4><dl><div><dt>タイムライン</dt><dd>年ごとに、写真やメモといっしょに</dd></div><div><dt>レベルとバッジ</dt><dd>旅をするほど、集まる</dd></div><div><dt>画像とスタンプ</dt><dd>記録を1枚の画像に</dd></div></dl></div>
-<div class="grp"><h4>友達</h4><dl><div><dt>旅を送る</dt><dd>iCloudのリンクで、LINEでも</dd></div><div><dt>あとから直せる</dt><dd>友達の画面にも反映</dd></div><div><dt>友達の旅</dt><dd>自分の星とメモを残せる</dd></div></dl></div>
-</div>
-<p class="note">一部の機能はプレミアム（買い切り）です。</p>
+<div class="tabs" role="tablist" aria-label="できること"><div class="line" aria-hidden="true"><svg class="plane" viewBox="0 0 24 24" fill="currentColor"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><button type="button" role="tab" id="t0" aria-controls="p0" data-c="#F7ECD9" aria-selected="true" data-v="trip"><i></i>旅の前</button><button type="button" role="tab" id="t1" aria-controls="p1" data-c="#DCEAF0" aria-selected="false" data-v="flight"><i></i>フライト</button><button type="button" role="tab" id="t2" aria-controls="p2" data-c="#F6DCE0" aria-selected="false" data-v="record"><i></i>記録</button><button type="button" role="tab" id="t3" aria-controls="p3" data-c="#F3E4CC" aria-selected="false" data-v="ach"><i></i>ふりかえり</button><button type="button" role="tab" id="t4" aria-controls="p4" data-c="#F0D3D9" aria-selected="false" data-v="friends"><i></i>友達</button></div>
+<div class="panels"><div role="tabpanel" id="p0" aria-labelledby="t0"><dl><div><dt>持ち物リスト</dt><dd><span>行き先と日付を入れると完成。</span><span>前日にお知らせ</span></dd></div><div><dt>行き先の情報</dt><dd>ビザ・電圧・お金・時差・天気</dd></div><div><dt>旅のしおり</dt><dd>友達といっしょに予定を作れる</dd></div></dl></div><div role="tabpanel" id="p1" aria-labelledby="t1" inert><dl><div><dt>航路</dt><dd>乗った便の線が、地図に残る</dd></div><div><dt>かんたん入力</dt><dd>航空券の写真から読み取り</dd></div><div><dt>数字</dt><dd>距離・空港・航空会社の数</dd></div></dl></div><div role="tabpanel" id="p2" aria-labelledby="t2" inert><dl><div><dt>日本の地図</dt><dd>市区町村・空港・駅まで</dd></div><div><dt>世界の地図</dt><dd>195か国を、平面と地球儀で</dd></div><div><dt>世界遺産</dt><dd>めぐった数を残せる</dd></div></dl></div><div role="tabpanel" id="p3" aria-labelledby="t3" inert><dl><div><dt>タイムライン</dt><dd><span>年ごとに、</span><span>写真やメモといっしょに</span></dd></div><div><dt>レベルとバッジ</dt><dd>旅をするほど、集まる</dd></div><div><dt>画像とスタンプ</dt><dd>記録を1枚の画像に</dd></div></dl></div><div role="tabpanel" id="p4" aria-labelledby="t4" inert><dl><div><dt>旅を送る</dt><dd>iCloudのリンクで、LINEでも</dd></div><div><dt>あとから直せる</dt><dd>友達の画面にも反映</dd></div><div><dt>友達の旅</dt><dd>自分の星とメモを残せる</dd></div></dl></div></div>
 <div class="act"><a href="https://apps.apple.com/jp/app/your-travels/id6830154364"><img src="icons/appstore-badge.svg" alt="App Storeからダウンロード"></a><a class="more" href="https://in-app-tools.pages.dev/YOURTRAVELS/">くわしく見る →</a></div>
+<p class="note">一部の機能はプレミアム（買い切り）です。</p>
+</div><div class="play"><div class="ph"><div class="bar"><svg viewBox="0 0 922 128" aria-hidden="true"><text x="62" y="84" textLength="256" lengthAdjust="spacing" font-family="Futura,Jost,sans-serif" font-size="32" font-weight="500" fill="#4E3E35">YOUR <tspan fill="#7A3E55">TRAVELS</tspan></text><rect x="336" y="26" width="250" height="72" rx="36" fill="#2a201b"/><g><g fill="#2a201b"><rect x="635" y="73" width="8" height="12" rx="2"/><rect x="647" y="66" width="8" height="19" rx="2"/><rect x="659" y="58" width="8" height="27" rx="2"/><rect x="671" y="49" width="8" height="36" rx="2"/><path d="M726 85l-8-9a11 11 0 0 1 16 0z"/><rect x="769" y="55" width="54" height="23" rx="6"/><rect x="829" y="59" width="5" height="14" rx="2" fill-opacity=".45"/></g><g fill="none" stroke="#2a201b" stroke-width="6" stroke-linecap="round"><path d="M713 70a19 19 0 0 1 26 0"/><path d="M706 61a29 29 0 0 1 40 0"/></g><rect x="764" y="50" width="64" height="33" rx="10" fill="none" stroke="#2a201b" stroke-opacity=".4" stroke-width="3"/></g></svg></div><video id="v" muted playsinline preload="none" aria-label="YOUR TRAVELSの画面の動画"></video><img id="shot" src="demo/trip-tab.jpg" alt="YOUR TRAVELSの画面"><div class="hots"></div></div><p class="hint">下のメニューを押すと、切りかわります</p></div></div>
+<div class="gal"><div class="strip" tabindex="0" role="group" aria-label="アプリの紹介画像"><img loading="lazy" src="demo/store/1.jpg" alt="行った場所が、地図に色づく" width="152" height="330"><img loading="lazy" src="demo/store/2.jpg" alt="旅の準備も、このアプリで" width="152" height="330"><img loading="lazy" src="demo/store/3.jpg" alt="県を押すと、町まで開く" width="152" height="330"><img loading="lazy" src="demo/store/4.jpg" alt="行った場所が、切手になる" width="152" height="330"><img loading="lazy" src="demo/store/5.jpg" alt="旅のしおりを、友達といっしょに" width="152" height="330"><img loading="lazy" src="demo/store/6.jpg" alt="世界遺産を、めぐった数で" width="152" height="330"><img loading="lazy" src="demo/store/7.jpg" alt="訪れるたびに、バッジが集まる" width="152" height="330"><img loading="lazy" src="demo/store/8.jpg" alt="旅のスタンプを、写真に重ねて" width="152" height="330"><img loading="lazy" src="demo/store/9.jpg" alt="旅を画像にして、みんなと共有" width="152" height="330"><img loading="lazy" src="demo/store/10.jpg" alt="友達の旅も、いっしょに" width="152" height="330"></div><button type="button" class="ar pv" aria-label="前の画像" hidden>‹</button><button type="button" class="ar nx" aria-label="次の画像">›</button></div>
 </section>
-<div class="waits">
-<section class="card soon"><div class="head"><img src="icons/a3.png" alt=""><div><p class="meta">準備中</p><h2>YOUR LOGS</h2><p class="tag">数秒の動画で、VLOG</p></div></div></section>
-<section class="card soon"><div class="head"><img src="icons/a4.png" alt=""><div><p class="meta">準備中</p><h2>YOUR PAGES</h2><p class="tag"><span>選んで貼るだけ、</span><span>写真がおしゃれな1ページに</span></p></div></div></section>
-<section class="card soon"><div class="head"><img src="icons/a2.png" alt=""><div><p class="meta">準備中</p><h2>YOUR STUBS</h2><p class="tag">チケットを、思い出に変える</p></div></div></section>
-<section class="card soon"><div class="head"><img src="icons/a1.png" alt=""><div><p class="meta">準備中</p><h2>よくばりかけいぼ</h2><p class="tag"><span>あれもこれも、だれでも。</span><span>割り勘もできる家計簿</span></p></div></div></section>
-</div>
+<div class="waits"><section class="soon" id="logs"><img src="icons/a3.png" alt=""><div><p class="meta">準備中</p><h2>YOUR LOGS</h2><p>撮るだけで、おしゃれなVLOGに</p></div></section><section class="soon" id="pages"><img src="icons/a4.png" alt=""><div><p class="meta">準備中</p><h2>YOUR PAGES</h2><p><span>選んで貼るだけ、</span><span>写真がおしゃれな1ページに</span></p></div></section><section class="soon" id="stubs"><img src="icons/a2.png" alt=""><div><p class="meta">準備中</p><h2>YOUR STUBS</h2><p>チケットを、思い出に変える</p></div></section><section class="soon" id="kakeibo"><img src="icons/a1.png" alt=""><div><p class="meta">準備中</p><h2>よくばりかけいぼ</h2><p><span>あれもこれも、だれでも。</span><span>割り勘もできる家計簿</span></p></div></section></div>
 </div>
 <div class="w sns" id="sns"><p>SNS</p><div><span>Instagram</span><span>Threads</span></div></div>
 </main>
 <footer><div class="w"><nav><a href="https://in-app-tools.pages.dev/contact">お問い合わせ</a><a href="https://in-app-tools.pages.dev/privacy">プライバシーポリシー</a><a href="https://in-app-tools.pages.dev/terms">利用規約</a></nav>&copy; 2026 iN</div></footer>
-</body></html>
+<script>
+(function(){
+var T=[].slice.call(document.querySelectorAll('.tabs button')),P=document.querySelectorAll('.panels>div'),v=document.getElementById('v'),shot=document.getElementById('shot'),bar=document.querySelector('.bar'),hots=document.querySelector('.hots'),seen=false,video=false,cur=0,back=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* スマホの下のメニュー：画面、帯の色、対応するタブ（設定はタブなし） */
+var S=[['記録','record','#F8F0EA',2],['次の旅','trip','#FBF8F1',0],['実績','ach','#FBF8F1',3],['友達','friends','#FBF8F1',4],['設定','set','#FBF8F1',-1]],WAIT=10000;
+function play(){if(video&&seen){var p=v.play();if(p)p.catch(function(){})}}
+var travels=document.querySelector('.travels'),plane=document.querySelector('.plane');
+function fly(k){plane.style.left=Math.min(100,(cur+k)*25)+'%'}
+function mark(i){cur=i;travels.style.setProperty('--c',T[i].dataset.c);fly(0);T.forEach(function(t,j){t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;P[j].toggleAttribute('inert',i!==j)})}
+/* 自動：その機能の動画を流し、終わったら次へ */
+function pick(i){clearTimeout(back);mark(i);var n=T[i].dataset.v;video=true;v.poster='demo/'+n+'-demo-poster.jpg';v.src='demo/'+n+'-demo.mp4';shot.hidden=true;bar.style.background='';play()}
+/* 触ったとき：その画面にする。しばらく触らなければ、自動に戻る */
+function touch(k){var x=S[k];video=false;v.pause();shot.src='demo/'+x[1]+'-tab.jpg';shot.hidden=false;bar.style.background=x[2];if(x[3]>=0)mark(x[3]);clearTimeout(back);if(!calm)back=setTimeout(function(){pick(cur)},WAIT)}
+(function f(){if(video&&v.duration)fly(cur<4?Math.min(1,v.currentTime/v.duration):0);requestAnimationFrame(f)})();
+v.addEventListener('ended',function(){if(calm)return;setTimeout(function(){if(video)pick((cur+1)%T.length)},900)});
+T.forEach(function(t,i){t.tabIndex=i?-1:0;t.onclick=function(){pick(i)};t.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=(i+d+T.length)%T.length;pick(n);T[n].focus()}}});
+S.forEach(function(x,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',x[0]);b.style.left=k*20+'%';b.onclick=function(){touch(k)};hots.appendChild(b);new Image().src='demo/'+x[1]+'-tab.jpg'});
+bar.style.background=S[1][2];
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen){v.pause();return}if(!video&&!back&&!calm)pick(0);else play()},{threshold:.35}).observe(document.querySelector('.ph'));
+/* 紹介画像：矢印で送る */
+var g=document.querySelector('.strip'),pv=document.querySelector('.pv'),nx=document.querySelector('.nx');
+function ends(){pv.hidden=g.scrollLeft<8;nx.hidden=g.scrollLeft+g.clientWidth>g.scrollWidth-8}
+function go(d){g.scrollBy({left:d*Math.max(170,g.clientWidth*.66),behavior:calm?'auto':'smooth'})}
+pv.onclick=function(){go(-1)};nx.onclick=function(){go(1)};g.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+})();
+</script></body></html>
