@@ -1,174 +1,29 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>お問い合わせ｜YOUR TRAVELS</title><link rel="stylesheet" href="fonts.css">
-<style>
-  :root {
-    /* アプリの「世界」の画面と同じ書体にそろえる */
-    --font: 'Futura', 'Futura PT', 'Futura Std', 'Jost', 'Kosugi Maru',
-            'Century Gothic', 'Trebuchet MS', sans-serif;
-    --font-logo: var(--font);
-    --bg: #FBF6F0; --text: #4C3C30; --text-sub: #6E5A49; --text-muted: #9C8878;
-    --border: rgba(90, 71, 56, 0.12); --border-strong: rgba(90, 71, 56, 0.22);
-    --v3: #C5919D; --v4: #915666;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: var(--font); color: var(--text); background: var(--bg);
-    font-size: 14.5px; line-height: 2.05; letter-spacing: 0.01em;
-    padding: 44px 22px 72px; text-align: left; -webkit-font-smoothing: antialiased;
-  }
-  .page { max-width: 600px; margin: 0 auto; }
+<!doctype html><!-- 2026-12-24から、このファイルが元。直接直す --><html lang="ja"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>お問い合わせ｜YOUR TRAVELS</title><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="fonts.css">
+<style>*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+:root{--bg:#FAF4EC;--text:#5A4738;--muted:#6F5C4D;--line:#E6D9CD;--ac:#7A3E55;--lat:'Futura','Jost'}
+body{background:var(--bg);color:var(--text);font-family:var(--lat),'Kosugi Maru','Hiragino Maru Gothic ProN',sans-serif;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+header{position:absolute;left:0;right:0;top:0;z-index:20;pointer-events:none}header .logo,header .m{pointer-events:auto}header .w{max-width:1160px;margin:0 auto;padding:0 28px;height:84px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:13px;font-weight:400;letter-spacing:.32em;color:#7C6858}.logo em{font-style:normal;font-weight:500;color:#A05A70}
+.stage{position:relative;overflow:hidden;background:var(--c,#F6DCE0);transition:background 1.1s ease;padding:104px 0 54px}
+.map{position:absolute;left:50%;top:40px;width:max(1100px,100vw);transform:translateX(-50%);opacity:.5;pointer-events:none}.stage::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--bg))}
+.hd{position:relative;z-index:2;text-align:center}.en{font-size:11px;letter-spacing:.32em;text-indent:.32em;color:var(--ac)}h1{font-size:28px;font-weight:500;letter-spacing:.08em;line-height:1.6}.sub{font-size:13px;color:var(--muted)}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:20px 24px 34px}
+.hd .lead{font-size:14.5px;margin:12px 0 24px}.lead span{display:inline-block}.go{display:block;width:max-content;margin:0 auto;background:var(--ac);color:#FFF8F2;border-radius:34px;padding:15px 38px;font-size:15.5px;letter-spacing:.04em;box-shadow:0 12px 24px -8px #7a3e5588}.fine{font-size:12px;color:var(--muted);margin-top:16px}
+.stage{min-height:calc(100vh - 78px);min-height:calc(100svh - 78px);display:flex;align-items:center;justify-content:center;padding:90px 20px 110px}main{min-height:0}.map{top:50%;transform:translate(-50%,-50%)}
+@media(max-width:700px){header .w{padding:0 20px;height:58px}h1{font-size:23px}.route{margin-top:22px}.stops button{font-size:12px}.qa{padding:4px 22px 20px}summary{font-size:14.5px;padding-top:17px;padding-bottom:17px}details p{font-size:13.5px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.menu-btn{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center;border-radius:12px;-webkit-tap-highlight-color:transparent}.menu-btn span{display:block;width:20px;height:1.6px;background:currentColor;border-radius:2px;position:relative;transition:background .2s}.menu-btn span::before,.menu-btn span::after{content:'';position:absolute;left:0;width:20px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .25s}.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}.menu-btn[aria-expanded="true"] span{background:transparent}.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}.menu-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.menu-overlay{position:fixed;inset:0;z-index:15;background:#5a473852;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.menu-overlay.is-open{opacity:1;visibility:visible}
+.mpanel{position:absolute;right:0;top:0;bottom:0;width:min(340px,82vw);background:var(--bg);padding:104px 36px 36px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-18px 0 40px #5a47382e}.is-open .mpanel{transform:none}
+.mpanel>a{padding:13px 0;font-size:18px;letter-spacing:.04em}.mpanel>a[aria-current]{color:var(--ac)}.mpanel>a[aria-current]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-left:10px;vertical-align:middle}.mpanel p{margin-top:auto;padding-top:28px}.mpanel p a{display:block;font-size:12.5px;color:var(--muted);padding:8px 0}.mpanel a:hover{color:var(--ac)}
+body.menu-open{overflow:hidden}.logo{transition:opacity .2s}@media(max-width:700px){body.menu-open .logo{opacity:0}}</style></head><body>
+<header><div class="w"><a class="logo" href="./">YOUR <em>TRAVELS</em></a><div class="m"><button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menuOverlay" data-menu-btn><span></span></button></div></div></header><nav class="menu-overlay" id="menuOverlay" aria-label="ページの一覧" inert><div class="mpanel"><a href="./">トップ</a><a href="faq">よくある質問</a><a href="contact" aria-current="page">お問い合わせ</a><a href="https://in-app-tools.pages.dev/app/">ほかのアプリ</a><p><a href="privacy">プライバシーポリシー</a><a href="terms">利用規約・免責事項</a></p></div></nav>
+<main><div class="stage" style="--c:#DCEAF0"><img class="map" src="images/hp/map.png" alt=""><div class="hd"><p class="en">CONTACT</p><h1>お問い合わせ</h1><p class="lead"><span>ご質問・ご要望・</span><span>不具合のご連絡は、こちらから</span></p><a class="go" href="https://forms.gle/u9LxinMFBpEP4sPc6" target="_blank" rel="noopener">お問い合わせフォームを開く</a><p class="fine">お返事には、お時間をいただくことがあります。</p></div></div>
+</main>
+<footer>&copy; 2026 iN</footer>
 
-  /* 表紙 */
-  /* 文章の中のアプリ名。ロゴのように字間は広げない */
-  .nm { font-family: var(--font-logo); letter-spacing: 0.06em; font-weight: 500; }
-  .logo { font-family: var(--font-logo); font-size: 15px; letter-spacing: 6px;
-          color: var(--text-muted); font-weight: 400; }
-  .logo em { font-style: normal; color: var(--v3); font-weight: 500; }
-  h1 { font-size: 23px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.5;
-       margin: 10px 0 18px; }
-  .lead { font-size: 14.5px; color: var(--text-sub); }
-
-  /* 見出し。番号つきで、どこを読んでいるか分かるように */
-  h2 { font-size: 17px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.6;
-       margin: 38px 0 12px; padding-top: 26px; border-top: 0.5px solid var(--border);
-       display: flex; align-items: baseline; gap: 10px; }
-  h2::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%;
-               background: var(--v3); transform: translateY(-2px); }
-
-  p { margin-bottom: 14px; }
-  p:last-child { margin-bottom: 0; }
-  b { font-weight: 600; }
-
-  ul { list-style: none; margin: 12px 0 16px; }
-  li { padding-left: 1.1em; position: relative; margin-bottom: 10px; }
-  .pb { display: block; height: 6px; }   /* 箇条書きの中の段落の区切り */
-  li::before { content: '・'; position: absolute; left: 0; color: var(--text-muted); }
-  li:last-child { margin-bottom: 0; }
-
-  /* 項目を書き出すところ。見出しと中身を縦に並べる */
-  .item { margin: 16px 0; padding-left: 14px; border-left: 2px solid var(--border); }
-  .item + .item { margin-top: 20px; }
-  .item h3 { font-size: 15px; font-weight: 600; line-height: 1.6; margin-bottom: 6px; }
-  .item dl { margin: 0; }
-  .item dt { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; line-height: 1.7; }
-  .item dt:first-child { margin-top: 0; }
-  .item dd { margin: 0; font-size: 14.5px; color: var(--text-sub); }
-
-  a { color: var(--v4); text-underline-offset: 3px; }
-  .btn { display: inline-block; margin-top: 6px; font-size: 14.5px; padding: 11px 22px;
-         border: 0.5px solid var(--border-strong); border-radius: 100px;
-         text-decoration: none; background: #fff; }
-
-  footer { margin-top: 48px; padding-top: 24px; border-top: 0.5px solid var(--border-strong);
-           font-size: 13px; color: var(--text-muted); }
-  footer .f-copy { color: var(--text-sub); }
-  footer p { margin-bottom: 6px; }
-
-  @media (max-width: 400px) {
-    body { font-size: 14.5px; padding: 36px 18px 60px; }
-    h1 { font-size: 21px; }
-    h2 { font-size: 16px; }
-  }
-
-  .langs{display:flex;gap:6px;margin-bottom:22px}
-  .langs button{font:inherit;font-size:13px;padding:6px 16px;border:0.5px solid var(--border-strong);border-radius:100px;background:#fff;color:var(--text-sub);cursor:pointer}
-  .langs button.on{background:var(--v4);color:#fff;border-color:var(--v4)}
-  html.ja [data-l=en], html.en [data-l=ja]{display:none}
-  .both [data-l=en]{margin-top:56px;padding-top:30px;border-top:1px solid var(--border-strong)}
-[data-l=en],.langs{display:none !important}
-.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.nav a{text-decoration:none;color:var(--text-muted)}.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}.brand{font-family:var(--font-logo);font-size:14px;letter-spacing:6px;text-decoration:none;color:var(--text-muted)}.brand em{font-style:normal;color:var(--v3);font-weight:500}.upd{font-size:13px;color:var(--text-muted);margin:-8px 0 20px}.nav.bottom{justify-content:center;margin:40px 0 18px;padding-top:18px;border-top:1px solid var(--line, #E6D9CC)}
-.page h2{border-top:0;padding-top:0;margin-top:40px}.lead+h2{border-top:0;padding-top:0;margin-top:30px}footer .langs{margin:0 0 16px;gap:0}footer .langs button{border:0;background:none;padding:0 16px 0 0;font-size:13px;color:var(--text-muted)}footer .langs button.on{background:none;color:var(--v4);font-weight:600}footer .nav.bottom{border-top:0;margin:0 0 16px;padding:0;justify-content:flex-start;font-size:12.5px;gap:6px 12px}
-.hero{text-align:center;padding:36px 0 8px}.hero img{width:104px;height:104px;border-radius:24px;box-shadow:0 6px 22px rgba(90,71,56,.18)}
-.hero h1{margin:22px 0 6px;font-size:26px;letter-spacing:.14em}.hero .sub{color:var(--text-sub);margin:0}
-
-/* 画面の幅に合わせて、文字・余白・本文の幅がなめらかに変わる（スマホ〜パソコン） */
-html{-webkit-text-size-adjust:100%}
-body{font-size:clamp(14.5px,13.6px + .28vw,17px);padding:clamp(24px,5vw,64px) clamp(18px,5vw,40px) clamp(56px,8vw,96px)}
-.page{max-width:clamp(320px,62vw,720px)}
-@media (max-width:900px){.page{max-width:640px}}
-h1{font-size:clamp(23px,20px + 1vw,31px)}
-h2{font-size:clamp(17px,15.6px + .45vw,21px)}
-.lead{font-size:1em}.lead,.page p,.page li,.page dd{line-height:1.95}
-/* 「保存内容／保存場所」は、縦線の枠をやめて、広い画面では2列（左に見出し・右に内容）、スマホでは見出しの下に内容 */
-.item{border-left:0;padding-left:0;margin:22px 0}
-.item h3{font-size:clamp(15px,14.4px + .2vw,16.5px);margin-bottom:8px}
-.item dl{margin:0}
-.item dt{font-size:clamp(12.5px,12px + .15vw,13.5px);margin-top:12px}
-.item dd{margin:2px 0 0;font-size:1em}
-@media (min-width:640px){.item dl{display:grid;grid-template-columns:7em 1fr;column-gap:20px;row-gap:12px;align-items:baseline}.item dt{margin:0}.item dd{margin:0}}
-.hd{flex-wrap:wrap;gap:10px 18px;margin-bottom:clamp(28px,5vw,56px)}.brand{white-space:nowrap;letter-spacing:clamp(3px,1.1vw,6px)}.nav{white-space:nowrap}
-.brand{font-size:clamp(13px,12px + .2vw,15px)}.nav{font-size:clamp(12.5px,12px + .2vw,14.5px)}
-
-.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.nav a{text-decoration:none;color:var(--text-muted)}.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}.brand{font-family:var(--font-logo);font-size:14px;letter-spacing:6px;text-decoration:none;color:var(--text-muted)}.brand em{font-style:normal;color:var(--v3);font-weight:500}.upd{font-size:13px;color:var(--text-muted);margin:-8px 0 20px}.nav.bottom{justify-content:center;margin:40px 0 18px;padding-top:18px;border-top:1px solid var(--line, #E6D9CC)}
-.page h2{border-top:0;padding-top:0;margin-top:40px}.lead+h2{border-top:0;padding-top:0;margin-top:30px}footer .langs{margin:0 0 16px;gap:0}footer .langs button{border:0;background:none;padding:0 16px 0 0;font-size:13px;color:var(--text-muted)}footer .langs button.on{background:none;color:var(--v4);font-weight:600}footer .nav.bottom{border-top:0;margin:0 0 16px;padding:0;justify-content:flex-start;font-size:12.5px;gap:6px 12px}
-.hero{text-align:center;padding:36px 0 8px}.hero img{width:104px;height:104px;border-radius:24px;box-shadow:0 6px 22px rgba(90,71,56,.18)}
-.hero h1{margin:22px 0 6px;font-size:26px;letter-spacing:.14em}.hero .sub{color:var(--text-sub);margin:0}
-
-/* 画面の幅に合わせて、文字・余白・本文の幅がなめらかに変わる（スマホ〜パソコン） */
-html{-webkit-text-size-adjust:100%}
-body{font-size:clamp(14.5px,13.6px + .28vw,17px);padding:clamp(24px,5vw,64px) clamp(18px,5vw,40px) clamp(56px,8vw,96px)}
-.page{max-width:clamp(320px,62vw,720px)}
-@media (max-width:900px){.page{max-width:640px}}
-h1{font-size:clamp(23px,20px + 1vw,31px)}
-h2{font-size:clamp(17px,15.6px + .45vw,21px)}
-.lead{font-size:1em}.lead,.page p,.page li,.page dd{line-height:1.95}
-/* 「保存内容／保存場所」は、縦線の枠をやめて、広い画面では2列（左に見出し・右に内容）、スマホでは見出しの下に内容 */
-.item{border-left:0;padding-left:0;margin:22px 0}
-.item h3{font-size:clamp(15px,14.4px + .2vw,16.5px);margin-bottom:8px}
-.item dl{margin:0}
-.item dt{font-size:clamp(12.5px,12px + .15vw,13.5px);margin-top:12px}
-.item dd{margin:2px 0 0;font-size:1em}
-@media (min-width:640px){.item dl{display:grid;grid-template-columns:7em 1fr;column-gap:20px;row-gap:12px;align-items:baseline}.item dt{margin:0}.item dd{margin:0}}
-.hd{flex-wrap:wrap;gap:10px 18px;margin-bottom:clamp(28px,5vw,56px)}.brand{white-space:nowrap;letter-spacing:clamp(3px,1.1vw,6px)}.nav{white-space:nowrap}
-.brand{font-size:clamp(13px,12px + .2vw,15px)}.nav{font-size:clamp(12.5px,12px + .2vw,14.5px)}
-
-/* 切り替え（右上のメニュー・タブ） 11/19 */
-:root{--px:clamp(18px,5vw,40px)}
-.menu-btn{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--text);cursor:pointer;display:grid;place-items:center;border-radius:12px;-webkit-tap-highlight-color:transparent}
-.menu-btn span{display:block;width:20px;height:1.6px;background:currentColor;border-radius:2px;position:relative;transition:background .2s}
-.menu-btn span::before,.menu-btn span::after{content:'';position:absolute;left:0;width:20px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .25s}
-.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
-.menu-btn[aria-expanded="true"] span{background:transparent}
-.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
-.menu-btn:focus-visible{outline:2px solid var(--v4);outline-offset:2px}
-.menu-overlay{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:80px clamp(28px,8vw,64px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;overflow-y:auto}
-.menu-overlay.is-open{opacity:1;visibility:visible}
-.menu-overlay a{display:block;max-width:420px;width:100%;margin:0 auto;padding:16px 0;border-bottom:1px solid var(--line,#E6D9CD);color:var(--text);text-decoration:none;font-size:clamp(17px,16px + .4vw,20px);letter-spacing:.04em}
-.menu-overlay a:first-child{border-top:1px solid var(--line,#E6D9CD)}
-.menu-overlay a[aria-current="page"]{color:var(--v4);font-weight:700}
-body.menu-open{overflow:hidden}
-
-header.hd{position:sticky;top:0;z-index:20;align-items:center;flex-wrap:nowrap;background:var(--bg);margin-left:calc(-1*var(--px));margin-right:calc(-1*var(--px));padding:12px var(--px);margin-top:calc(-1*clamp(24px,5vw,64px));padding-top:calc(clamp(24px,5vw,64px) - 4px);transition:padding .2s}
-header.hd::after{content:'';position:absolute;left:var(--px);right:var(--px);bottom:0;border-bottom:1px solid var(--line,#E6D9CD);opacity:0;transition:opacity .2s}
-header.hd.is-scrolled{padding-top:10px;padding-bottom:10px}header.hd.is-scrolled::after{opacity:1}
-.legal-tabs{display:flex;flex-wrap:wrap;gap:0 26px;margin:16px 0 14px;border-bottom:1px solid var(--line,#E6D9CD)}
-.legal-tabs a{display:flex;align-items:center;min-height:44px;color:var(--text-muted);text-decoration:none;font-size:clamp(13.5px,12.8px + .2vw,15px);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
-.legal-tabs a[aria-current="page"]{color:var(--text);border-bottom-color:var(--v4)}
-.legal-top{display:flex;align-items:center;min-height:44px;width:fit-content;margin:28px 0 0 auto;color:var(--text-muted)!important;text-decoration:none;font-size:13px}
-footer{margin:76px 0 0;padding-top:24px;border-top:1px solid var(--line,#E6D9CD);font-size:13px;color:var(--text-muted)}
-.legal-top+footer{margin-top:4px}
-footer .f-copy{margin:0;color:var(--text-muted)}
-html{scroll-padding-top:80px}
-.legal-tabs+.upd{margin-bottom:18px}
-/* 距離をお手本（よくばりかけいぼ 11/19）にそろえる：題の下6px・段落どうし6px・見出しの上40px・箇条書きの上下12px/16px・行の高さ1.95 */
-body{line-height:1.95}
-.page h1{margin-bottom:6px}
-.page .upd{margin:0 0 18px}
-.page p{margin-top:6px;margin-bottom:6px}
-.page .lead+h2,.page h2{margin-top:40px}
-.page .upd+.lead{margin-top:6px}
-.page ul{margin:12px 0 16px}
-/* お問い合わせ：題の下28px・ボタンの行は上24px・下28px */
-.page .contact-h1{margin-bottom:28px}.page .btn-row{margin:24px 0 28px}
-</style><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"></head><body><div class="page" id="top"><header class="hd"><a class="brand" href="https://in-app-tools.pages.dev/YOURTRAVELS/">YOUR <em>TRAVELS</em></a><button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menuOverlay" data-menu-btn><span></span></button></header><nav class="menu-overlay" id="menuOverlay" aria-label="ページの一覧" inert><a href="https://in-app-tools.pages.dev/YOURTRAVELS/">トップ</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/privacy">プライバシーポリシー</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/terms">利用規約・免責事項</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/faq">よくある質問</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/contact" aria-current="page">お問い合わせ</a><a href="https://in-app-tools.pages.dev/app/">ほかのアプリ</a></nav><h1 class="contact-h1">お問い合わせ</h1>
-<p class="lead"><span class="nm">YOUR TRAVELS</span>についての、ご質問・ご要望・不具合のご連絡は、こちらから承っています。</p>
-<p class="btn-row"><a class="btn" href="https://forms.gle/u9LxinMFBpEP4sPc6" target="_blank" rel="noopener">お問い合わせフォームを開く</a></p>
-<p>お返事には、お時間をいただくことがあります。</p>
-<p>お問い合わせの前に、<a href="https://in-app-tools.pages.dev/YOURTRAVELS/faq">よくある質問</a>もご覧ください。</p>
-<footer><p class="f-copy"><span class="nm">YOUR TRAVELS</span> &copy; 2026 iN</p></footer></div><script>
-(function(){var b=document.querySelector('[data-menu-btn]'),m=document.getElementById('menuOverlay');if(!b||!m)return;
+<script>
+(function(){var b=document.querySelector('[data-menu-btn]'),m=document.getElementById('menuOverlay');if(!b||!m)return;m.addEventListener('click',function(e){if(e.target===m)b.click()});
 function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');m.classList.toggle('is-open',o);document.body.classList.toggle('menu-open',o);if(o){m.removeAttribute('inert')}else{m.setAttribute('inert','')}}
 b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
 m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});

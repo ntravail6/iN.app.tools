@@ -162,7 +162,25 @@ body{line-height:1.95}
 .page ul{margin:12px 0 16px}
 /* お問い合わせ：題の下28px・ボタンの行は上24px・下28px */
 .page .contact-h1{margin-bottom:28px}.page .btn-row{margin:24px 0 28px}
-</style><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"></head><body><div class="page" id="top"><header class="hd"><a class="brand" href="https://in-app-tools.pages.dev/YOURTRAVELS/">YOUR <em>TRAVELS</em></a><button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menuOverlay" data-menu-btn><span></span></button></header><nav class="menu-overlay" id="menuOverlay" aria-label="ページの一覧" inert><a href="https://in-app-tools.pages.dev/YOURTRAVELS/">トップ</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/privacy">プライバシーポリシー</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/terms" aria-current="page">利用規約・免責事項</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/faq">よくある質問</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/contact">お問い合わせ</a><a href="https://in-app-tools.pages.dev/app/">ほかのアプリ</a></nav><h1>利用規約・免責事項</h1><nav class="legal-tabs" aria-label="規約とポリシー"><a href="https://in-app-tools.pages.dev/YOURTRAVELS/privacy">プライバシーポリシー</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/terms" aria-current="page">利用規約・免責事項</a></nav><p class="upd">最終更新日：2026年12月4日</p><p class="lead">この利用規約・免責事項（以下「本規約」といいます。）は、iN（以下「運営者」といいます。）が提供するiPhone向けアプリ「YOUR TRAVELS」（以下「本アプリ」といいます。）の利用条件と、運営者の責任の範囲を定めるものです。</p>
+</style><link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><style>/* 統一 12/24 */
+:root{--bg:#FAF4EC;--text:#5A4738;--v4:#7A3E55}
+html,body{background:var(--bg)!important}
+header.hd,header.hd.is-scrolled{position:fixed;left:0;right:0;top:0;z-index:20;margin:0;height:84px;padding:0 max(28px,calc((100vw - 1160px)/2 + 28px));display:flex;align-items:center;justify-content:space-between;background:none;transition:height .2s,background .2s;pointer-events:none}
+header.hd>*{pointer-events:auto}header.hd.is-scrolled{height:58px;background:var(--bg)}header.hd::after{left:0;right:0}.menu-open header.hd.is-scrolled{background:none}.menu-open header.hd::after{opacity:0!important}
+header .brand{font-family:'Futura','Jost',sans-serif;font-size:13px;font-weight:400;letter-spacing:.32em;color:#7C6858;transition:opacity .2s}header .brand em{font-style:normal;font-weight:500;color:#A05A70}
+.menu-overlay{position:fixed;inset:0;z-index:15;background:#5a473852;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.menu-overlay.is-open{opacity:1;visibility:visible}
+.mpanel{position:absolute;right:0;top:0;bottom:0;width:min(340px,82vw);background:#FAF4EC;padding:104px 36px 36px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-18px 0 40px #5a47382e}.is-open .mpanel{transform:none}
+.mpanel>a{padding:13px 0;font-size:18px;letter-spacing:.04em}.mpanel>a[aria-current]{color:#7A3E55}.mpanel>a[aria-current]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7A3E55;margin-left:10px;vertical-align:middle}.mpanel p{margin-top:auto;padding-top:28px}.mpanel p a{display:block;font-size:12.5px;color:#6F5C4D;padding:8px 0}.mpanel a:hover{color:#7A3E55}
+.menu-overlay a,.menu-overlay a:first-child,.menu-overlay a[aria-current="page"]{border:0;margin:0;font-weight:400}.mpanel a[aria-current="page"]{color:#7A3E55}
+/* メニューの文字は、本文の設定を受けずに、ほかの3ページと同じにする */
+header.hd,.menu-overlay{font-family:Futura,Jost,"Kosugi Maru","Hiragino Maru Gothic ProN",sans-serif;font-size:16px;line-height:1.8;letter-spacing:normal;font-feature-settings:normal;-webkit-font-smoothing:auto}
+.menu-overlay a,.menu-overlay .mpanel p,header .brand{font-family:inherit!important;line-height:1.8}.mpanel p{font-size:16px;letter-spacing:normal}.mpanel p a{letter-spacing:normal}.menu-btn{font:inherit}
+.mpanel p a[aria-current="page"]::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#7A3E55;margin-left:8px;vertical-align:middle}
+#top{padding-top:clamp(56px,6vw,76px)}.page h1{font-weight:500;letter-spacing:.06em}.page h2{font-weight:500;letter-spacing:.04em}
+.legal-tabs a{color:#6F5C4D}.legal-tabs a[aria-current="page"]{color:#7A3E55}footer{text-align:center;border-top:0}
+@media(max-width:700px){header.hd{height:58px;padding:0 20px}.menu-open .brand{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class="hd"><a class="brand" href="https://in-app-tools.pages.dev/YOURTRAVELS/">YOUR <em>TRAVELS</em></a><button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menuOverlay" data-menu-btn><span></span></button></header><nav class="menu-overlay" id="menuOverlay" aria-label="ページの一覧" inert><div class="mpanel"><a href="https://in-app-tools.pages.dev/YOURTRAVELS/">トップ</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/faq">よくある質問</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/contact">お問い合わせ</a><a href="https://in-app-tools.pages.dev/app/">ほかのアプリ</a><p><a href="https://in-app-tools.pages.dev/YOURTRAVELS/privacy">プライバシーポリシー</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/terms" aria-current="page">利用規約・免責事項</a></p></div></nav><div class="page" id="top"><h1>利用規約・免責事項</h1><nav class="legal-tabs" aria-label="規約とポリシー"><a href="https://in-app-tools.pages.dev/YOURTRAVELS/privacy">プライバシーポリシー</a><a href="https://in-app-tools.pages.dev/YOURTRAVELS/terms" aria-current="page">利用規約・免責事項</a></nav><p class="upd">最終更新日：2026年12月4日</p><p class="lead">この利用規約・免責事項（以下「本規約」といいます。）は、iN（以下「運営者」といいます。）が提供するiPhone向けアプリ「YOUR TRAVELS」（以下「本アプリ」といいます。）の利用条件と、運営者の責任の範囲を定めるものです。</p>
   <p class="lead">利用者は、本アプリを利用した時点で、本規約に同意したものとみなします。</p>
 
   <h2>禁止事項</h2>
@@ -223,7 +241,7 @@ body{line-height:1.95}
 (function(){var b=document.querySelector('[data-menu-btn]'),m=document.getElementById('menuOverlay');if(!b||!m)return;
 function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');m.classList.toggle('is-open',o);document.body.classList.toggle('menu-open',o);if(o){m.removeAttribute('inert')}else{m.setAttribute('inert','')}}
 b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
-m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+m.addEventListener('click',function(e){if(e.target===m||e.target.tagName==='A')set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 var h=document.querySelector('header');function sc(){h.classList.toggle('is-scrolled',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();})();
 </script></body></html>
